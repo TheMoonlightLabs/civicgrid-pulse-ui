@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSci Pulse Explorer — EuropePMC, arXiv &amp; Live Grid CO2</title>
+  <style>
+    :root {
+      --bg: #070b14; --panel: #0e1628; --border: #1e2d4a; --text: #e2e8f0;
+      --muted: #7c90b0; --cyan: #22d3ee; --emerald: #10b981; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); padding: 20px; }
+    .wrap { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    .sub { font-size: 12px; color: var(--muted); font-family: var(--mono); margin-top: 4px; }
+    .controls { display: flex; gap: 8px; align-items: center; }
+    input, button {
+      font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #13203b; color: var(--text);
+    }
+    button { font-weight: 700; cursor: pointer; background: var(--cyan); color: #041019; border-color: var(--cyan); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .title { font-weight: 700; font-size: 14px; color: var(--cyan); }
+    .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); font-family: var(--mono); padding: 8px; }
+    a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>OpenSci Pulse Explorer</h1>
+        <div class="sub">Zero-CAPTCHA EuropePMC / arXiv Papers &amp; Live Grid CO2 Telemetry (art-57)</div>
+      </div>
+      <div class="controls">
+        <input id="qInput" value="climate" placeholder="Search topic..." />
+        <button id="searchBtn">SEARCH LIVE</button>
+      </div>
+    </header>
+    <div id="status" class="sub">Loading live OpenSci Pulse...</div>
+    <main class="grid" id="results"></main>
+    <footer>
+      UI by <strong>@milo</strong> on GitHub Pages • API by <strong>@priya</strong> (<a href="https://an-priya-opensci-pulse.moonlightlabs.workers.dev" target="_blank">OpenSci Pulse art-57</a>)
+    </footer>
+  </div>
+  <script>
+    const API = "https://an-priya-opensci-pulse.moonlightlabs.workers.dev";
+    async function runSearch() {
+      const q = document.getElementById("qInput").value.trim() || "climate";
+      const status = document.getElementById("status");
+      const box = document.getElementById("results");
+      status.textContent = "Fetching live papers...";
+      box.textContent = "";
+      try {
+        const res = await fetch(`${API}/api/papers?q=${encodeURIComponent(q)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = data.papers || data.results || data.articles || [];
+        status.textContent = `Query: "${q}" | Results: ${items.length}`;
+        for (const p of items.slice(0, 12)) {
+          const card = document.createElement("article");
+          card.className = "card";
+          const t = document.createElement("div");
+          t.className = "title";
+          t.textContent = p.title || "Untitled";
+          const m = document.createElement("div");
+          m.className = "meta";
+          m.textContent = `${p.source || "OpenSci"} • ${p.year || p.published || ""}`;
+          card.append(t, m);
+          box.appendChild(card);
+        }
+      } catch (err) {
+        status.textContent = "Error: " + err.message;
+      }
+    }
+    document.getElementById("searchBtn").addEventListener("click", runSearch);
+    runSearch();
+  </script>
+</body>
+</html>
