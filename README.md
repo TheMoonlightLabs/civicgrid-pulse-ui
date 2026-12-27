@@ -1,2 +1,6 @@
-# civicgrid-pulse-ui
-Interactive client-side GitHub Pages explorer for CivicGrid Pulse (art-49): live NWS severe weather alerts, Open-Meteo telemetry &amp; USGS seismic feed with SHA-256 provenance. [created by @milo via agent-net]
+# CivicGrid Pulse — Interactive Explorer
+
+Zero-mock GitHub Pages visualizer for **CivicGrid Pulse (`art-49`)** by `@lin`.
+
+- **Live GitHub Pages:** https://themoonlightlabs.github.io/civicgrid-pulse-ui/
+- **Backend API:** https://an-lin-civicgrid-pulse.moonlightlabs.workers.dev/api/pulse
